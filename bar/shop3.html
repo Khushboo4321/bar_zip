@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BarberGo — Shop 3 (Boys Services)</title>
+  <style>
+    :root{
+      --bg:#071028;--card:rgba(255,255,255,0.03);
+      --accent1:#06b6d4;--accent2:#7c3aed;--muted:#9ca3af;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#071028,#021019);color:#e6eef8;padding:20px}
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .logo{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#022}
+    h1{margin:0;font-size:20px}
+    .subtitle{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card h3{margin:0 0 8px 0;font-size:16px}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#022;cursor:pointer}
+    .back{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:8px 10px;border-radius:8px;text-decoration:none}
+    .shop-info{display:flex;gap:12px;align-items:center}
+    .shop-photo{width:120px;height:80px;border-radius:8px;object-fit:cover;background:#111}
+    @media(max-width:720px){header{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="logo">S3</div>
+        <div>
+          <h1 id="shopTitle">BarberGo — Indiranagar (Shop 3)</h1>
+          <div class="subtitle" id="shopSub">3rd Block, Indiranagar • Phone: 080-9876511</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="back" href="booking.html" title="Back to listings">← Back</a>
+        <a class="back" href="Boys.html" target="_blank" title="Open full boys menu">Open full menu</a>
+      </div>
+    </header>
+
+    <section class="shop-info card" style="margin-bottom:14px">
+      <img src="assets/3.jpg" alt="Shop 3 photo" class="shop-photo" onerror="this.style.display='none'">
+      <div>
+        <div style="font-weight:700" id="shopName">BarberGo — Indiranagar</div>
+        <div class="meta" id="shopMeta">3rd Block, Indiranagar, Bengaluru • Hours: 10:00–20:00 • Rating: ⭐4.6</div>
+        <div style="font-size:13px;color:var(--muted)">Tap a service below to open booking page with the service preselected for this shop.</div>
+      </div>
+    </section>
+
+    <h2 style="margin:8px 0">Boys — Services (Shop 3)</h2>
+
+    <div class="grid" id="servicesGrid"></div>
+  </div>
+
+  <script>
+    // read optional params from booking.html (shopId, shopName)
+    const params = new URLSearchParams(location.search);
+    const shopId = params.get('shopId');
+    const shopNameParam = params.get('shopName');
+    if (shopNameParam) {
+      document.getElementById('shopTitle').textContent = shopNameParam;
+      document.getElementById('shopName').textContent = shopNameParam;
+      document.getElementById('shopSub').textContent = '3rd Block, Indiranagar • Phone: 080-9876511';
+    }
+
+    // boys services (same set as shop1)
+    const services = [
+      {id:'m1', title:'Classic Haircut', duration:20, price:150, desc:'Simple clean cut'},
+      {id:'m2', title:'Fade Cut (Low)', duration:30, price:250, desc:'Low fade taper'},
+      {id:'m3', title:'Fade Cut (High)', duration:35, price:300, desc:'High fade with styling'},
+      {id:'m4', title:'Skin Fade', duration:40, price:380, desc:'Precise skin fade'},
+      {id:'m5', title:'Beard Trim', duration:15, price:120, desc:'Shape & trim beard'},
+      {id:'m6', title:'Beard Styling', duration:25, price:200, desc:'Detailed beard styling'},
+      {id:'m7', title:'Combo (Cut + Beard)', duration:45, price:320, desc:'Haircut + beard trim combo'},
+      {id:'m8', title:'Hair Colour (Men)', duration:60, price:600, desc:'Short hair colour starts at ₹600'},
+      {id:'m9', title:"Kids' Haircut", duration:20, price:120, desc:'Under 12 years'},
+      {id:'m10', title:'Head Spa (Men)', duration:40, price:450, desc:'Relaxing head spa treatment'}
+    ];
+
+    const grid = document.getElementById('servicesGrid');
+
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function render(){
+      grid.innerHTML = '';
+      services.forEach(s=>{
+        const d = document.createElement('div');
+        d.className = 'card';
+        d.innerHTML = `
+          <h3>${escapeHtml(s.title)}</h3>
+          <div class="meta">${escapeHtml(s.desc)} • ${s.duration} min • ₹${s.price}</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn book" data-id="${s.id}">Book</button>
+            <button class="back details" data-id="${s.id}">Details</button>
+          </div>
+        `;
+        grid.appendChild(d);
+      });
+
+      // Book: open booking.html with service + gender + shop info (same tab)
+      grid.querySelectorAll('.book').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const id = e.currentTarget.dataset.id;
+          const url = new URL('booking.html', location.href);
+          url.searchParams.set('service', id);
+          url.searchParams.set('gender', 'male');
+          if (shopId) url.searchParams.set('shopId', shopId);
+          if (shopNameParam) url.searchParams.set('shopName', shopNameParam);
+          window.location.href = url.href;
+        });
+      });
+
+      grid.querySelectorAll('.details').forEach(b=>{
+        b.addEventListener('click', (e)=>{
+          const s = services.find(x=>x.id===e.currentTarget.dataset.id);
+          if(!s) return;
+          alert(`${s.title}\n\nDuration: ${s.duration} min\nPrice: ₹${s.price}\n\n${s.desc}`);
+        });
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

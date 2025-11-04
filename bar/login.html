@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarberGo Login</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0b1d3a, #152f5f);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 90%;
+      max-width: 380px;
+      backdrop-filter: blur(8px);
+    }
+
+    img {
+      width: 80px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      background: #00b4ff;
+      border: none;
+      padding: 12px;
+      margin-top: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #008ed1;
+    }
+
+    .toggle {
+      color: #ddd;
+      font-size: 14px;
+      margin-top: 10px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .google-btn {
+      margin-top: 15px;
+      background: white;
+      color: #0b1d3a;
+      font-weight: 600;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .google-btn img {
+      width: 20px;
+      height: 20px;
+      border-radius: 0;
+      margin: 0;
+    }
+
+    .google-btn:hover {
+      background: #e3e3e3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="loginCard">
+    <img src="ChatGPT Image Nov 2, 2025, 03_33_59 PM.png" alt="BarberGo Logo">
+    <h2 id="formTitle">Login</h2>
+
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <button class="btn" onclick="handleAuth()">Login</button>
+
+    <div class="google-btn" onclick="googleLogin()">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Icon">
+      Continue with Google
+    </div>
+
+    <div class="toggle" onclick="toggleForm()">Don’t have an account? Sign Up</div>
+  </div>
+
+  <script>
+    let isSignup = false;
+
+    function toggleForm() {
+      const title = document.getElementById("formTitle");
+      const btn = document.querySelector(".btn");
+      const toggle = document.querySelector(".toggle");
+
+      if (!isSignup) {
+        title.textContent = "Sign Up";
+        btn.textContent = "Create Account";
+        toggle.textContent = "Already have an account? Login";
+      } else {
+        title.textContent = "Login";
+        btn.textContent = "Login";
+        toggle.textContent = "Don’t have an account? Sign Up";
+      }
+      isSignup = !isSignup;
+    }
+
+    function handleAuth() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (email === "" || password === "") {
+        alert("Please fill all fields");
+        return;
+      }
+
+      let username = email.split("@")[0]; // basic username extraction
+
+      // store in localStorage so booking page can read it
+      localStorage.setItem("barberGoUser", username);
+
+      // redirect
+      window.location.href = "booking.html";
+    }
+
+    function googleLogin() {
+      // This simulates Google Sign-In. (API integration can be added later)
+      let username = prompt("Enter your Google name (demo):", "Kartik");
+      if (username) {
+        localStorage.setItem("barberGoUser", username);
+        window.location.href = "booking.html";
+      }
+    }
+  </script>
+
+</body>
+</html>

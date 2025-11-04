@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BarberGo — Shop 4 (Girls Services)</title>
+  <style>
+    :root {
+      --bg:#071028; --card:rgba(255,255,255,0.03);
+      --accent1:#06b6d4; --accent2:#7c3aed; --muted:#9ca3af;
+      font-family: Inter, system-ui, Segoe UI, Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    body {
+      margin:0;min-height:100vh;
+      background:linear-gradient(180deg,#071028,#021019);
+      color:#e6eef8;padding:20px;
+    }
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .logo{width:64px;height:64px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;color:#022;font-size:20px;
+    }
+    h1{margin:0;font-size:20px}
+    .subtitle{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);
+      padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .card h3{margin:0 0 8px 0;font-size:16px}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+    .btn{
+      display:inline-block;padding:8px 12px;border-radius:10px;border:none;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#022;cursor:pointer;font-weight:600;
+    }
+    .back{
+      background:transparent;border:1px solid rgba(255,255,255,0.04);
+      color:var(--muted);padding:8px 10px;border-radius:8px;
+      text-decoration:none;font-size:13px;
+    }
+    .shop-info{display:flex;gap:12px;align-items:center}
+    .shop-photo{width:120px;height:80px;border-radius:8px;object-fit:cover;background:#111}
+    .long-list{
+      padding:8px 12px;max-height:680px;overflow:auto;
+      border-radius:10px;border:1px dashed rgba(255,255,255,0.02);
+      margin-top:10px;
+    }
+    .service-line{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.02);
+    }
+    .service-line:last-child{border-bottom:none}
+    .service-title{font-weight:600}
+    @media(max-width:720px){header{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="logo">S4</div>
+        <div>
+          <h1 id="shopTitle">BarberGo — T. Nagar (Girls)</h1>
+          <div class="subtitle" id="shopSub">Venkatanarayana Rd, T. Nagar • Phone: 044-5566771</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="back" href="booking.html" title="Back to listings">← Back</a>
+        <a class="back" href="Boys.html" target="_blank" title="Open boys menu (if needed)">Open boys menu</a>
+      </div>
+    </header>
+
+    <section class="shop-info card" style="margin-bottom:14px">
+      <img src="assets/image 4.jpg" alt="Shop 4 photo" class="shop-photo" onerror="this.style.display='none'">
+      <div>
+        <div style="font-weight:700" id="shopName">BarberGo — T. Nagar</div>
+        <div class="meta" id="shopMeta">Venkatanarayana Rd, T. Nagar, Chennai • Hours: 10:00–20:00 • Rating: ⭐4.5</div>
+        <div style="font-size:13px;color:var(--muted)">Select a service to open booking page with the service preselected for this shop (female).</div>
+      </div>
+    </section>
+
+    <h2 style="margin:8px 0">Girls — Hair & Beauty Services</h2>
+    <div class="long-list" id="girlsList"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const shopId = params.get('shopId');
+    const shopNameParam = params.get('shopName');
+    if (shopNameParam) {
+      document.getElementById('shopTitle').textContent = shopNameParam + ' (Girls)';
+      document.getElementById('shopName').textContent = shopNameParam;
+      document.getElementById('shopSub').textContent = 'Venkatanarayana Rd, T. Nagar • Phone: 044-5566771';
+    }
+
+    const girlsServices = [
+      {id:'f1', title:'Hair Cut (Trim / Step / Layer / U-Cut / Bob Cut)', price:'From ₹350'},
+      {id:'f2', title:'Hair Wash & Blow Dry', price:'₹500'},
+      {id:'f3', title:'Hair Spa', price:'₹600'},
+      {id:'f4', title:'Hair Straightening', price:'From ₹1200'},
+      {id:'f5', title:'Hair Smoothening', price:'From ₹1500'},
+      {id:'f6', title:'Hair Coloring (Global / Highlights / Root Touch-Up)', price:'From ₹800'},
+      {id:'f7', title:'Hair Rebonding', price:'From ₹2500'},
+      {id:'f8', title:'Keratin Treatment', price:'From ₹2500'},
+      {id:'f9', title:'Dandruff Treatment', price:'₹700'},
+      {id:'f10', title:'Fruit Facial', price:'₹700'},
+      {id:'f11', title:'Gold Facial', price:'₹1200'},
+      {id:'f12', title:'Diamond Facial', price:'₹1500'},
+      {id:'f13', title:'Pearl Facial', price:'₹1000'},
+      {id:'f14', title:'Anti-Tan Facial', price:'₹800'},
+      {id:'f15', title:'Acne Treatment Facial', price:'₹900'},
+      {id:'f16', title:'Herbal Cleanup', price:'₹600'},
+      {id:'f17', title:'Instant Glow Facial', price:'₹650'},
+      {id:'f18', title:'Basic Manicure / Pedicure', price:'₹300'},
+      {id:'f19', title:'French Manicure / Pedicure', price:'₹450'},
+      {id:'f20', title:'Gel Polish', price:'₹500'},
+      {id:'f21', title:'Spa Manicure / Pedicure', price:'₹700'},
+      {id:'f22', title:'Nail Art / Nail Extensions', price:'From ₹300'},
+      {id:'f23', title:'Party Makeup', price:'₹1500'},
+      {id:'f24', title:'Bridal Makeup', price:'From ₹4000'},
+      {id:'f25', title:'Engagement / Reception Makeup', price:'From ₹3000'},
+      {id:'f26', title:'HD Makeup', price:'₹2000'},
+      {id:'f27', title:'Airbrush Makeup', price:'From ₹2500'},
+      {id:'f28', title:'Saree Draping & Hair Styling', price:'From ₹1200'},
+      {id:'f29', title:'Full Body Polishing', price:'₹1200'},
+      {id:'f30', title:'Body Spa / Massage', price:'From ₹800'},
+      {id:'f31', title:'Body Scrub', price:'₹700'},
+      {id:'f32', title:'Whitening / Brightening Treatments', price:'From ₹1500'},
+      {id:'f33', title:'Anti-Aging Treatment', price:'From ₹2000'},
+      {id:'f34', title:'Eyebrow / Upper Lip / Forehead Threading', price:'From ₹80'},
+      {id:'f35', title:'Full Arms / Legs / Underarms Wax', price:'From ₹200'},
+      {id:'f36', title:'Bikini / Brazilian Wax', price:'From ₹500'},
+      {id:'f37', title:'Full Body Wax', price:'From ₹1500'},
+      {id:'f38', title:'Pre-Bridal Package (3–5 Days)', price:'Custom'},
+      {id:'f39', title:'Bridal Glow Package', price:'Custom'},
+      {id:'f40', title:'Wedding Day Package (Makeup, Hair, Saree Draping)', price:'Custom'},
+      {id:'f41', title:'Post-Wedding Skin Care', price:'Custom'}
+    ];
+
+    const girlsListEl = document.getElementById('girlsList');
+
+    function escapeHtml(s){
+      return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderGirls(){
+      girlsListEl.innerHTML = '';
+      girlsServices.forEach(s=>{
+        const row = document.createElement('div');
+        row.className = 'service-line';
+        row.innerHTML = `
+          <div>
+            <div class="service-title">${escapeHtml(s.title)}</div>
+            <div class="meta">${escapeHtml(s.price)}</div>
+          </div>
+          <div><button class="btn gbook" data-id="${s.id}">Book</button></div>
+        `;
+        girlsListEl.appendChild(row);
+      });
+
+      document.querySelectorAll('.gbook').forEach(b=>{
+        b.addEventListener('click', (e)=>{
+          const id = e.currentTarget.dataset.id;
+          const url = new URL('booking.html', location.href);
+          url.searchParams.set('service', id);
+          url.searchParams.set('gender', 'female');
+          if (shopId) url.searchParams.set('shopId', shopId);
+          if (shopNameParam) url.searchParams.set('shopName', shopNameParam);
+
+          // ✅ Login check
+          const loggedIn = localStorage.getItem('userEmail');
+          if (!loggedIn) {
+            // redirect to login page with memory of target booking page
+            const redirectURL = encodeURIComponent(url.href);
+            window.location.href = `login.html?redirect=${redirectURL}`;
+          } else {
+            window.location.href = url.href;
+          }
+        });
+      });
+    }
+
+    renderGirls();
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clip & Trim — Boys Menu</title>
+  <style>
+    :root{--bg:#071028;--card:rgba(255,255,255,0.03);--accent1:#06b6d4;--accent2:#7c3aed;--muted:#9ca3af;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#071028,#021019);color:#e6eef8;padding:28px}
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#012}
+    h1{margin:0;font-size:20px}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .menu-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .item{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+    .item h3{margin:0 0 6px;font-size:16px}
+    .meta{font-size:13px;color:var(--muted)}
+    .btn{display:inline-block;margin-top:8px;padding:8px 10px;border-radius:8px;border:none;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#012;cursor:pointer}
+    .back{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:8px 10px;border-radius:8px;text-decoration:none}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="logo">CT</div>
+        <div>
+          <h1>Boys — Full Menu</h1>
+          <div style="color:var(--muted);font-size:13px">Select a service to view details or start booking</div>
+        </div>
+      </div>
+      <div>
+        <a class="back" href="booking.html" title="Back to booking">← Back</a>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2 style="margin-top:0">Popular Services</h2>
+        <div class="menu-list" id="menuList">
+          <!-- Items injected by JS -->
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Quick Info</h3>
+        <p style="margin:6px 0;color:var(--muted)">Tap "Book" to open the main booking page with the selected service. You can also note the price and duration here.</p>
+        <div id="selected" style="margin-top:12px;color:var(--muted)">No service selected</div>
+        <div style="margin-top:12px">
+          <button id="bookBtn" class="btn" disabled>Open Booking Page</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const services = [
+      {id:'m1', title:'Classic Haircut', duration:20, price:150, desc:'Simple, clean cut'},
+      {id:'m2', title:'Fade Cut (Low)', duration:30, price:250, desc:'Low skin taper fade'},
+      {id:'m3', title:'Fade Cut (High)', duration:35, price:300, desc:'High fade with styling'},
+      {id:'m4', title:'Skin Fade', duration:40, price:380, desc:'Precise skin fade'},
+      {id:'m5', title:'Beard Trim', duration:15, price:120, desc:'Shape & trim beard'},
+      {id:'m6', title:'Beard Styling', duration:25, price:200, desc:'Detailed beard styling'},
+      {id:'m7', title:'Combo (Cut + Beard)', duration:45, price:320, desc:'Haircut + beard trim'},
+      {id:'m8', title:'Hair Colour (Men)', duration:60, price:600, desc:'Short hair colour starts at ₹600'},
+      {id:'m9', title:"Kids' Haircut", duration:20, price:120, desc:'Under 12 years'},
+      {id:'m10', title:'Head Spa (Men)', duration:40, price:450, desc:'Relaxing head spa'}
+    ];
+
+    const menuList = document.getElementById('menuList');
+    const selectedEl = document.getElementById('selected');
+    const bookBtn = document.getElementById('bookBtn');
+    let selected = null;
+
+    function render(){
+      menuList.innerHTML = '';
+      services.forEach(s=>{
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `<h3>${escapeHtml(s.title)}</h3>
+                         <div class="meta">${s.desc} • ${s.duration} min • ₹${s.price}</div>
+                         <div><button class="btn" data-id="${s.id}">Select & Book</button></div>`;
+        menuList.appendChild(div);
+      });
+
+      // attach handlers
+      // clicking a service opens booking.html in a new tab with service and gender params
+      document.querySelectorAll('.item .btn').forEach(b=>{
+        b.addEventListener('click', e=>{
+          const id = b.dataset.id;
+          // open booking page and pass service id + gender=male
+          const url = `booking.html?service=${encodeURIComponent(id)}&gender=male`;
+          window.open(url, '_blank');
+        });
+      });
+    }
+
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    render();
+  </script>
+</body>
+</html>
